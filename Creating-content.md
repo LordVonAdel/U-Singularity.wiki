@@ -5,30 +5,30 @@ Currently there are these different types of content:
 * Tiles
 * Commands
 * Actions
-* Entities
+* Objects
 
-Different types can be defined in one "module"(the content js file). The file is handled as a normal Node.js module intern. It returns an Object with arrays of different types of content
+Different types can be defined in one "module"(the content js file). The file is internally handled as a normal Node.js module. It returns an Object with arrays of different types of content
 
 `
 module.exports = {
-  items: [...],
-  tiles: [...]
+  items: {...},
+  tiles: {...}
 }
 `
 
 ## Items
-To add items to the game, create in the root structure of the File a key with the value "items", which value is an array. This is only necessary, if there is not already this array. A file with an item looks like this:
+To add items to the game, create in the root structure of the File a key with the value "items", which value is an object. This is only necessary, if there is not already this object. A file with an item looks like this:
 ```
 module.exports = {
-  items: [
-    {
+  items: {
+    crowbar: {
       id: "crowbar", //The id to identify this item
       name: "Crowbar", //The name of the item, which is displayed at the client
       onUseFloor: "crowbar", //What action will be called, when this item is used with the floor
       image: "items/item_crowbar.png", //The path to the sprite of this item
       actions: ["crowbar"] //An array with actions, that can influence entities, if clicked on them
     }
-  ]
+  }
 }
 ```
 **id** is the id of the item. You need it, when you want to spawn this item
@@ -73,7 +73,7 @@ module.exports = {
 **connectionGroup** says with what tiles to connect.
 
 ## Commands
-Commands functions that will be called, when a special message is written into the chat by a player. Those messages starts with this "/" character. To define a command, it needs to be written into the commands object. The key in the commands object is the command the player needs to type. This example is executed when a player types: "/tp 50 50".
+Commands are functions that will be called, when a special message is written into the chat by a player. Those messages starts with this "/" character. To define a command, it needs to be written into the commands object. The key in the commands object is the command the player needs to type. This example is executed when a player types: "/tp 50 50".
 ```
 module.exports = {
   commands: {
@@ -91,4 +91,4 @@ module.exports = {
 
 **argNum** is the minimal number of arguments the player needs to give.
 
-**fun** is the function which will be executed, when a player types the command. It gets two parameters. The first "sender" is a reference to the player which executed this command. The second is an array with arguments. The first index of the array is the command it self. For example in this case it would look like this: `["tp", "50", "50"]`
+**fun** is the function which will be executed, when a player types the command. It gets two parameters. The first "sender" is a reference to the player which executed this command. The second is an array with arguments. The first index of the array is the command it self. In this case it would look like this: `["tp", "50", "50"]`.
