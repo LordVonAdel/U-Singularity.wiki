@@ -37,6 +37,8 @@ module.exports = {
 
 **onUseFloor** here goes the id of an action. The action will be executed, when this item is used on a tile
 
+**onUseEnt** here goes the id of an action. The action will be executed, when someone uses this item on an entity
+
 **image** is the path to the sprite of the item. The path is relative for the client
 
 **actions** is an array of actions. When you use this item on an object it will be checked if the action does something on the object. A screwdriver for example can "screw" and "stab".
@@ -94,7 +96,7 @@ module.exports = {
 **fun** is the function which will be executed, when a player types the command. It gets two parameters. The first "sender" is a reference to the player which executed this command. The second is an array with arguments. The first index of the array is the command it self. In this case it would look like this: `["tp", "50", "50"]`.
 
 ## Actions
-An action is a piece of code, which will be executed, when something is done with an item. For example when an item used on the ground, it can execute some code to manipulate it. Currently I have no idea if I want to support this system or do something else. Because usage on floors is the only thing actions are used for.
+An action is a piece of code, which will be executed, when something is done with an item. For example when an item used on the ground, it can execute some code to manipulate it. Currently I have no idea if I want to support this system or do something else. Because usage on floors and entities is the only thing actions are used for.
 
 ## Objects
 Objects are the entities in the world, which the players are interacting with. They can have events and stuff. A file with an object looks like this:
@@ -140,6 +142,8 @@ Follow attributes are usable here:
 
 **onPush** will be called when the entity is moved by dragging or pushing of a player.
 
-**onStep** will be called every tick. (60 time per second)
+**onStep** will be called every tick. (60 time per second),
+
+**extends** can be used to extend another object. Type here the name of another objects and the one, where extends is written in, have the properties of the other. Currently you can only extend an object from the file where the parent is defined or of an object from a file which is loaded before,
 
 **actions** is a object that is storing all the things that happen, when something interacts with it. The keys are the same as in the action array of items.
