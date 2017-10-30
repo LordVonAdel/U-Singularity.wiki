@@ -43,6 +43,8 @@ module.exports = {
 
 **actions** is an array of actions. When you use this item on an object it will be checked if the action does something on the object. A screwdriver for example can "screw" and "stab".
 
+**range** is the distance the user can have to interacted object
+
 ## Tiles
 Tiles are the things you see at the floor. Walls are also tiles. Tiles are the things the world is made of. Entities are not tiles. This game don't use tilesets. It has for every graphic for a tile a seperate file. If you still can't think of what a tile is, look in programs like the RPG Maker. 
 
