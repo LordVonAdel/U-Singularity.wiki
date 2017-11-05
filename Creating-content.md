@@ -21,8 +21,7 @@ To add items to the game, create in the root structure of the File a key with th
 ```javascript
 module.exports = {
   items: {
-    crowbar: {
-      id: "crowbar", //The id to identify this item
+    crowbar: { //the ID of the item
       name: "Crowbar", //The name of the item, which is displayed at the client
       onUseFloor: "crowbar", //What action will be called, when this item is used with the floor
       image: "items/item_crowbar.png", //The path to the sprite of this item
@@ -31,8 +30,6 @@ module.exports = {
   }
 }
 ```
-**id** is the id of the item. You need it, when you want to spawn this item
-
 **name** is the name of the item
 
 **onUseFloor** here goes the id of an action. The action will be executed, when this item is used on a tile
@@ -52,8 +49,7 @@ Tiles are special, because the use numeric ids. They are not saved in an object 
 ```javascript
 module.exports = {
   tiles: {
-    2: { 
-      id: 0, //The ID of the file
+    2: { //The ID (Needs to be numeric)
       name: base.wall, //The name of the file
       collision: true, //If things collide with it
       image: "tiles/tile_wall.png", //The sprite for the client
@@ -63,9 +59,6 @@ module.exports = {
   }
 }
 ```
-
-**id** is the ID of the tile. Make sure it is unique. It needs to be numeric as of the system we use to save and send maps.
-
 **name** is the name of tile. I have forgot what this does and where it is displayed later on.
 
 **collision** is a boolean. If its true, nothing can pass through.
