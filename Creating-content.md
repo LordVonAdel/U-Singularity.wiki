@@ -50,8 +50,8 @@ Tiles are special, because the use numeric ids. They are not saved in an object 
 module.exports = {
   tiles: {
     2: { //The ID (Needs to be numeric)
-      name: base.wall, //The name of the file
-      collision: true, //If things collide with it
+      name: base.wall, //The ID as a name
+      collision: true, //Do things collide with it?
       image: "tiles/tile_wall.png", //The sprite for the client
       connectionType: "wall",
       connectionGroup: "walls"
